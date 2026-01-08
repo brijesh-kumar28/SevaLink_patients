@@ -1,6 +1,9 @@
+'use client';
+
 import { useState, useEffect } from "react";
+import Image from "next/image";
 import { AlertTriangle, Brain, Mic, Loader2, ChevronRight } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { Button } from '@sevalink/ui';
 import heroDashboard from "@/assets/hero-dashboard.png";
 
 const placeholderExamples = [
@@ -19,7 +22,6 @@ const suggestedCare = [
 export function HeroSection() {
   const [symptomInput, setSymptomInput] = useState("");
   const [placeholderIndex, setPlaceholderIndex] = useState(0);
-  const [isTyping, setIsTyping] = useState(false);
   const [showRecommendations, setShowRecommendations] = useState(false);
   const [isAnalyzing, setIsAnalyzing] = useState(false);
 
@@ -76,10 +78,8 @@ export function HeroSection() {
                     value={symptomInput}
                     onChange={(e) => {
                       setSymptomInput(e.target.value);
-                      setIsTyping(true);
                       setShowRecommendations(false);
                     }}
-                    onBlur={() => setIsTyping(false)}
                     placeholder={placeholderExamples[placeholderIndex]}
                     className="flex-1 bg-transparent text-foreground placeholder:text-muted-foreground outline-none text-lg"
                     onKeyDown={(e) => e.key === "Enter" && handleAnalyze()}
@@ -152,9 +152,11 @@ export function HeroSection() {
           {/* Right Content - Dashboard Image */}
           <div className="relative hidden lg:block">
             <div className="relative animate-float">
-              <img
+              <Image
                 src={heroDashboard}
                 alt="SevaLink Healthcare Dashboard"
+                width={800}
+                height={600}
                 className="w-full rounded-2xl shadow-2xl"
               />
               {/* Floating Cards */}

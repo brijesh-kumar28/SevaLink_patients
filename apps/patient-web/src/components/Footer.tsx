@@ -42,7 +42,7 @@ export function Footer() {
               </div>
             </div>
             <p className="text-sm text-background/70 mb-4">
-              AI-guided healthcare decisions for patients and families. From emergency to recovery — we're with you every step.
+              AI-guided healthcare decisions for patients and families. From emergency to recovery — we&apos;re with you every step.
             </p>
             <div className="flex items-center gap-2 text-sm text-background/70">
               <Heart className="w-4 h-4 text-emergency" />

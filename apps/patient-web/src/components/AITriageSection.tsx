@@ -1,4 +1,7 @@
+'use client';
+
 import { useState } from "react";
+import Image from "next/image";
 import { Brain, AlertTriangle, Truck, Stethoscope, Home, FlaskConical, ChevronRight } from "lucide-react";
 import { Button } from '@sevalink/ui';
 import aiTriageImage from "@/assets/ai-triage.png";
@@ -86,10 +89,11 @@ export function AITriageSection() {
               {/* AI Image */}
               <div className="flex justify-center mb-8">
                 <div className="relative w-48 h-48">
-                  <img
+                  <Image
                     src={aiTriageImage}
                     alt="AI Triage System"
-                    className="w-full h-full object-cover rounded-2xl"
+                    fill
+                    className="object-cover rounded-2xl"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-card to-transparent rounded-2xl" />
                 </div>

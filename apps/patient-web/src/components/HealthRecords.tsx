@@ -1,6 +1,9 @@
+'use client';
+
 import { useState } from "react";
-import { Download, Share2, Filter, Calendar, FileText, ChevronRight, Lock } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import Image from "next/image";
+import { Download, Share2, Calendar, FileText, ChevronRight, Lock } from "lucide-react";
+import { Button } from '@sevalink/ui';
 import healthRecordsImage from "@/assets/health-records.png";
 
 const recordFilters = [
@@ -94,11 +97,12 @@ export function HealthRecords() {
         <div className="grid lg:grid-cols-3 gap-8">
           {/* Left - Image & Stats */}
           <div className="space-y-6">
-            <div className="relative rounded-2xl overflow-hidden">
-              <img
+            <div className="relative rounded-2xl overflow-hidden h-64">
+              <Image
                 src={healthRecordsImage}
                 alt="Digital Health Records"
-                className="w-full h-64 object-cover"
+                fill
+                className="object-cover"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-card via-card/50 to-transparent" />
               <div className="absolute bottom-4 left-4 right-4">

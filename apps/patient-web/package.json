@@ -10,16 +10,22 @@
     "type-check": "tsc --noEmit"
   },
   "dependencies": {
-    "@sevalink/ui": "workspace:*",
     "@sevalink/api-client": "workspace:*",
-    "@sevalink/socket-client": "workspace:*",
     "@sevalink/auth": "workspace:*",
     "@sevalink/config": "workspace:*",
     "@sevalink/map": "workspace:*",
+    "@sevalink/socket-client": "workspace:*",
+    "@sevalink/ui": "workspace:*",
     "@sevalink/utils": "workspace:*",
+    "@types/react-router-dom": "^5.3.3",
     "next": "^14.0.4",
     "react": "^18.2.0",
-    "react-dom": "^18.2.0"
+    "react-dom": "^18.2.0",
+    "lucide-react": "^0.460.0",
+    "@radix-ui/react-tooltip": "^1.1.6",
+    "clsx": "^2.1.1",
+    "tailwind-merge": "^2.5.0",
+    "react-router-dom": "^6.30.0"
   },
   "devDependencies": {
     "@types/node": "^20.10.0",
@@ -33,5 +39,3 @@
     "typescript": "^5.3.3"
   }
 }
-
-

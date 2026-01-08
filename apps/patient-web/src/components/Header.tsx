@@ -1,3 +1,5 @@
+'use client';
+
 import { useState } from "react";
 import {
   AlertTriangle,
@@ -15,11 +17,13 @@ import {
   Menu,
   X,
 } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { Button } from '@sevalink/ui';
+
 import {
   Tooltip,
   TooltipContent,
   TooltipTrigger,
+  TooltipProvider,
 } from "@/components/ui/tooltip";
 import { Badge } from "@/components/ui/badge";
 
@@ -39,6 +43,7 @@ export function Header() {
   const [notifications] = useState(3);
 
   return (
+    <TooltipProvider>
     <header className="sticky top-0 z-50 glass border-b border-border">
       <div className="container mx-auto px-4">
         <div className="flex items-center justify-between h-16 lg:h-20">
@@ -184,5 +189,6 @@ export function Header() {
         )}
       </div>
     </header>
+    </TooltipProvider>
   );
 }

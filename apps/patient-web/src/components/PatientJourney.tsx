@@ -1,3 +1,5 @@
+'use client';
+
 import { useState, useEffect } from "react";
 import { CheckCircle2, Circle, ChevronRight } from "lucide-react";
 
@@ -63,7 +65,7 @@ export function PatientJourney() {
             Your Care Journey
           </h2>
           <p className="text-muted-foreground text-lg">
-            From symptom check to recovery — we're with you every step of the way.
+            From symptom check to recovery — we&apos;re with you every step of the way.
           </p>
         </div>
 
@@ -79,7 +81,7 @@ export function PatientJourney() {
 
           {/* Steps */}
           <div className="relative flex justify-between">
-            {journeySteps.map((step, index) => {
+            {journeySteps.map((step) => {
               const isActive = step.id === activeStep;
               const isCompleted = step.id < activeStep;
 
@@ -133,7 +135,7 @@ export function PatientJourney() {
 
         {/* Journey Timeline - Mobile */}
         <div className="lg:hidden space-y-4">
-          {journeySteps.map((step, index) => {
+          {journeySteps.map((step) => {
             const isActive = step.id === activeStep;
             const isCompleted = step.id < activeStep;
 

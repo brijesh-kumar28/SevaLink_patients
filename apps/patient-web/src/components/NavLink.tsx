@@ -3,7 +3,7 @@ import { forwardRef } from "react";
 import { cn } from "@/lib/utils";
 
 interface NavLinkCompatProps extends Omit<NavLinkProps, "className"> {
-  className?: string;
+  className?: string | ((props: { isActive: boolean; isPending: boolean }) => string | undefined);
   activeClassName?: string;
   pendingClassName?: string;
 }
@@ -14,9 +14,16 @@ const NavLink = forwardRef<HTMLAnchorElement, NavLinkCompatProps>(
       <RouterNavLink
         ref={ref}
         to={to}
-        className={({ isActive, isPending }) =>
-          cn(className, isActive && activeClassName, isPending && pendingClassName)
-        }
+        className={(navLinkProps) => {
+          if (typeof className === 'function') {
+            return className(navLinkProps);
+          }
+          return cn(
+            className,
+            navLinkProps.isActive && activeClassName,
+            navLinkProps.isPending && pendingClassName
+          );
+        }}
         {...props}
       />
     );

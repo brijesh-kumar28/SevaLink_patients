@@ -1,5 +1,8 @@
+'use client';
+
 import { useState } from "react";
-import { ChevronRight, MapPin, Clock, Video, Phone, MessageSquare, Upload, ToggleLeft } from "lucide-react";
+import Image, { StaticImageData } from "next/image";
+import { ChevronRight, MapPin, Clock, Video, Phone, MessageSquare, Upload } from "lucide-react";
 import ambulanceImage from "@/assets/ambulance.png";
 import teleconsultImage from "@/assets/teleconsult.png";
 import hospitalImage from "@/assets/hospital.png";
@@ -13,7 +16,7 @@ interface Service {
   id: string;
   title: string;
   description: string;
-  image: string;
+  image: StaticImageData;
   status: string;
   statusType: "success" | "warning" | "info" | "emergency";
   features: string[];
@@ -148,10 +151,11 @@ export function ServicesDashboard() {
             >
               {/* Image */}
               <div className="relative h-40 overflow-hidden">
-                <img
+                <Image
                   src={service.image}
                   alt={service.title}
-                  className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                  fill
+                  className="object-cover transition-transform duration-500 group-hover:scale-110"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-card via-transparent to-transparent" />
                 

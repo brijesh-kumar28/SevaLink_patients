@@ -1,4 +1,7 @@
+'use client';
+
 import { useState } from "react";
+import Image from "next/image";
 import { AlertTriangle, Users, Shield, Bell, ChevronRight, Heart, Plus } from "lucide-react";
 import { Button } from '@sevalink/ui';
 import familyCareImage from "@/assets/family-care.png";
@@ -93,11 +96,12 @@ export function FamilySOSSection() {
           {/* Left - Family Members & SOS */}
           <div className="space-y-6">
             {/* Family Image */}
-            <div className="relative rounded-2xl overflow-hidden">
-              <img
+            <div className="relative rounded-2xl overflow-hidden h-64">
+              <Image
                 src={familyCareImage}
                 alt="Family Care"
-                className="w-full h-64 object-cover"
+                fill
+                className="object-cover"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-card via-transparent to-transparent" />
               <div className="absolute bottom-4 left-4 right-4">
