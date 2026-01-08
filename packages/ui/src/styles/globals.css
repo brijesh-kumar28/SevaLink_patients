@@ -1,0 +1,65 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap');
+
+@layer base {
+  :root {
+    --font-sans: 'Manrope', 'Segoe UI', 'Helvetica Neue', sans-serif;
+
+    --background: 205 53% 98%;
+    --foreground: 222 45% 12%;
+    --card: 205 53% 98%;
+    --card-foreground: 222 45% 12%;
+    --popover: 205 53% 98%;
+    --popover-foreground: 222 45% 12%;
+    --primary: 175 84% 32%;
+    --primary-foreground: 166 68% 95%;
+    --secondary: 166 58% 92%;
+    --secondary-foreground: 176 45% 20%;
+    --muted: 210 20% 94%;
+    --muted-foreground: 215 15% 42%;
+    --accent: 197 90% 50%;
+    --accent-foreground: 210 40% 98%;
+    --destructive: 0 72% 52%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 210 26% 88%;
+    --input: 210 26% 88%;
+    --ring: 175 84% 32%;
+    --radius: 0.5rem;
+  }
+
+  .dark {
+    --background: 215 35% 9%;
+    --foreground: 210 25% 92%;
+    --card: 215 35% 9%;
+    --card-foreground: 210 25% 92%;
+    --popover: 215 35% 9%;
+    --popover-foreground: 210 25% 92%;
+    --primary: 175 70% 48%;
+    --primary-foreground: 166 58% 12%;
+    --secondary: 185 30% 16%;
+    --secondary-foreground: 210 25% 92%;
+    --muted: 215 22% 18%;
+    --muted-foreground: 210 15% 70%;
+    --accent: 197 85% 60%;
+    --accent-foreground: 210 20% 10%;
+    --destructive: 0 65% 48%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 215 20% 20%;
+    --input: 215 20% 20%;
+    --ring: 175 70% 48%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    @apply bg-background text-foreground;
+  }
+}
